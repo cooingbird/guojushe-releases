@@ -1,10 +1,10 @@
 {
-  "versionCode": 3106,
-  "versionName": "3.3.34",
-  "changelog": "果剧社 3.3.34 回退包（versionCode 3106）\n\n退回上个版本 3.3.34：3.3.35 登录后变卡、退出登录不持久（杀后台重进登录还在），先回退到 3.3.34。\n- 内容与 3.3.34（3104）完全一致，仅 versionCode 抬到 3106 以便覆盖安装已装的 3.3.35（Android 不能降 versionCode）。\n- 同包名、同签名、内置 Core 1.4.3 双 ABI 不变，登录/收藏/设置保留。\n- 已装 3.3.35 的设备会自动检测到本包并更新回来。\n\n未真机测试。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3106/lvguo-core-3.3.34-guojushe-rollback3106.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3106/lvguo-core-3.3.34-guojushe-rollback3106-source.zip",
-  "sha256": "a11b8434a4f76da6ee7497528adc96d6cc8528a5e5cccd310e6cf9147de2fa1f",
-  "size": 9101882,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3106"
+  "versionCode": 3107,
+  "versionName": "3.3.36",
+  "changelog": "果剧社 3.3.36（versionCode 3107）\n\n专修登录问题（基于 3.3.34 回退版，未引入 3.3.35 的大改）：\n\n- 退出登录不持久：退出时漏删登录态备份文件 session.json.bak，杀后台重进会从备份把已退出的账号复活。现主文件与备份一起删，在途请求的 Set-Cookie 也不能把登录态写回；退出先本地清除落盘，远程退出后台进行，卡顿或被杀都不影响退出。\n- 登录后变卡：冷启动曾被多个入口各触发一轮全量同步（历史+收藏整表拉取），串行挤压并反复落盘。现同步合并+60 秒节流，登录/切号才强制拉；播放进度上报同剧只保留最新一条；退出/切号后积压任务直接丢弃。\n- 退出冻屏：退出曾在主线程同步跑网络且重复发两次。现单次退出、后台线程执行。\n- 继续观看渲染去掉逐条全表扫描。\n- 内置 Core 升 1.4.4（双 ABI），旧热更新核心自动失效回退内置。\n\n同包名、同签名，覆盖安装，登录/收藏/设置保留。未真机测试。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3107/lvguo-core-3.3.36-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3107/lvguo-core-3.3.36-guojushe-source.zip",
+  "sha256": "54e49a964d0f3a94877ccd17639a43de500fd94d42db725ad68162dbcc4c27bc",
+  "size": 9105978,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3107"
 }
