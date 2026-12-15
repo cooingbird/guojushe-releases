@@ -1,10 +1,10 @@
 {
-  "versionCode": 3104,
-  "versionName": "3.3.34",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3104/lvguo-core-3.3.34-guojushe.apk",
-  "sha256": "02fb46ef42d7094d963a2cc95d6ef30755688f1868226a18b956caea3b306206",
-  "size": 9101882,
-  "changelog": "## 果剧社 3.3.34（3104）\n\n### 新功能\n- 第一次进入（冷启动/安装升级后首开）自动检测软件更新与 Core 更新，不受 6 小时节流；有新版弹窗说明，三源加速自动下载安装；点「稍后」的版本不再重复弹窗。\n\n### 界面\n- 更新提示与下载进度改成 App 同款黑白灰毛玻璃卡片，不再是系统默认弹窗。\n\n### 修复\n- 播放器点暂停抖动：控制层已显示时不再重播滑入动画。\n- 弹幕透明度被平方（实际比设置淡得多）。\n- 详情页未上线剧游客不显示「登录预约」。\n- 预约状态读失败被伪装成未预约。\n- 半屏点未上线季直接尝试播放。\n- 日历「即将上线」可永久卡在假空状态、部分失败永不补拉。\n- 首页秒开缓存串频道/串账号、新鲜第一页被去重。\n- 榜单/分类筛选解析失败整页死 UI、空页卡死无重试。\n- 收藏同步 pending 永不清除/重放，本地收藏会被云端整表覆盖。\n- 休息模式下软件更新检查误触发（括号 bug）；抽屉暖棕底色改中性黑。\n",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3104/lvguo-core-3.3.34-guojushe-source.zip",
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3104"
+  "versionCode": 3105,
+  "versionName": "3.3.35",
+  "changelog": "果剧社 3.3.35（versionCode 3105）\n\n修复 3.3.34 审计遗留问题：\n- 历史记录不再 120 条截断：全量拉取证明拉全才替换本地，拉不全保留本地。\n- 同步队列绑定账号代次：切号/退出后旧账号任务不串写新账号；退出后游客数据进游客专用槽位，不进旧账号。\n- Store 落盘竞态修复：快照只写回自己槽位，切号前同步落盘，删除不被异步快照复活。\n- 删除历史/进度同步失败持久化意图并回放确认，不再假装成功或复活。\n- 登录成功判定造假修复：短信/扫码必须回读核实已登录才算成功；退出失败如实提示。\n- 软件更新：某源下载哈希不一致自动切下一源（GH-Proxy → GHFast → GitHub 官方）；清单无 SHA-256 拒绝安装。\n- 默认画质不再被性能降级永久改写：降级只压本会话，手动选画质立即恢复。\n- 弹幕抽屉关→开补拉当前集弹幕；刷剧横版弹幕只在视频上方黑区，不压画面顶部。\n- 安全区双倍计算修复（顶栏/底栏/弹幕/选集不再 inset×2）。\n- 主详情页显示预计上线日期（真实字段，无日期只写「待上线」）与预约胶囊规则对齐。\n- 全站重复卡去重（首页/榜单/分类/搜索/日历/相关作品）；假计数/假标签改真实或删除。\n- 设置页退出登录与默认画质路径同步修复。\n\n内置 Core 1.4.3（双 ABI，未改 Rust）。未真机测试。",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3105/lvguo-core-3.3.35-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3105/lvguo-core-3.3.35-guojushe-source.zip",
+  "sha256": "809bdd4d32905365bdd19892b9545ff412e9bb2f3982d725d65432a2f00aa776",
+  "size": 9118266,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3105"
 }
