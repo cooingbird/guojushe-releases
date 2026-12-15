@@ -1,10 +1,10 @@
 {
-  "versionCode": 3103,
-  "versionName": "3.3.33",
-  "changelog": "果剧社 3.3.33（3103）更新内容\n\n- 软件更新与 Core 更新统一三源加速自动下载：GH-Proxy 镜像 → GHFast 镜像 → GitHub 官方直连，自动按顺序尝试，失败或超时自动切换下一源，不用手动选地址。\n- 软件更新下载进度显示当前正在用的源（GH-Proxy / GHFast / GitHub 官方），下载后校验 SHA-256 再调系统安装器。\n- Core 更新补齐镜像：以前清单和核心文件只走 GitHub 直连，现在清单与 .so 都走三源加速自动切换；校验通过后提示重启生效。镜像下到坏包会自动换源，不会误拉黑版本。\n- 内置 Core 升级到 1.4.3（双架构），包含上述三源逻辑；三源逻辑已同步到 Core 更新仓库，以后热更新核心也保留。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3103/lvguo-core-3.3.33-guojushe.12.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3103/lvguo-core-3.3.33-guojushe.12-source.zip",
-  "sha256": "50d4a26d60a589c78e3f0db86c8f8ae13a31ef3a52d536adaec5de169313136f",
+  "versionCode": 3104,
+  "versionName": "3.3.34",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3104/lvguo-core-3.3.34-guojushe.apk",
+  "sha256": "02fb46ef42d7094d963a2cc95d6ef30755688f1868226a18b956caea3b306206",
   "size": 9101882,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3103"
+  "changelog": "## 果剧社 3.3.34（3104）\n\n### 新功能\n- 第一次进入（冷启动/安装升级后首开）自动检测软件更新与 Core 更新，不受 6 小时节流；有新版弹窗说明，三源加速自动下载安装；点「稍后」的版本不再重复弹窗。\n\n### 界面\n- 更新提示与下载进度改成 App 同款黑白灰毛玻璃卡片，不再是系统默认弹窗。\n\n### 修复\n- 播放器点暂停抖动：控制层已显示时不再重播滑入动画。\n- 弹幕透明度被平方（实际比设置淡得多）。\n- 详情页未上线剧游客不显示「登录预约」。\n- 预约状态读失败被伪装成未预约。\n- 半屏点未上线季直接尝试播放。\n- 日历「即将上线」可永久卡在假空状态、部分失败永不补拉。\n- 首页秒开缓存串频道/串账号、新鲜第一页被去重。\n- 榜单/分类筛选解析失败整页死 UI、空页卡死无重试。\n- 收藏同步 pending 永不清除/重放，本地收藏会被云端整表覆盖。\n- 休息模式下软件更新检查误触发（括号 bug）；抽屉暖棕底色改中性黑。\n",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3104/lvguo-core-3.3.34-guojushe-source.zip",
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3104"
 }
