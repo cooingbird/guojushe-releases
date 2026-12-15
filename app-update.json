@@ -1,10 +1,10 @@
 {
-  "versionCode": 3102,
+  "versionCode": 3103,
   "versionName": "3.3.33",
-  "changelog": "## 果剧社 3.3.33（3102）更新内容\n\n- 新增软件更新：设置 / 关于页「检查软件更新」，启动时也会自动检查（至多每 6 小时一次）。\n- 更新从 GitHub 仓库 cooingbird/guojushe-releases 获取，下载走加速镜像（gh-proxy / ghfast），失败自动切换直连；下载后校验 SHA-256 再调系统安装器。\n- 以后每版都在该仓库发布：更新日志 + APK + 配套源码。\n- Core 自动更新已上线：GitHub Actions 每 6 小时检查上游、合并自有日历/预约功能、编译发布，App 只下核心重启生效。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3102/lvguo-core-3.3.33-guojushe.11.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3102/lvguo-core-3.3.33-guojushe.11-source.zip",
-  "sha256": "bce4b63c5adf07c3503504dc5baf225372cde0bd4a4a460e2cfce57f5a807f8d",
-  "size": 9097786,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3102"
+  "changelog": "果剧社 3.3.33（3103）更新内容\n\n- 软件更新与 Core 更新统一三源加速自动下载：GH-Proxy 镜像 → GHFast 镜像 → GitHub 官方直连，自动按顺序尝试，失败或超时自动切换下一源，不用手动选地址。\n- 软件更新下载进度显示当前正在用的源（GH-Proxy / GHFast / GitHub 官方），下载后校验 SHA-256 再调系统安装器。\n- Core 更新补齐镜像：以前清单和核心文件只走 GitHub 直连，现在清单与 .so 都走三源加速自动切换；校验通过后提示重启生效。镜像下到坏包会自动换源，不会误拉黑版本。\n- 内置 Core 升级到 1.4.3（双架构），包含上述三源逻辑；三源逻辑已同步到 Core 更新仓库，以后热更新核心也保留。",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3103/lvguo-core-3.3.33-guojushe.12.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3103/lvguo-core-3.3.33-guojushe.12-source.zip",
+  "sha256": "50d4a26d60a589c78e3f0db86c8f8ae13a31ef3a52d536adaec5de169313136f",
+  "size": 9101882,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3103"
 }
