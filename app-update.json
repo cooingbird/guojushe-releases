@@ -1,10 +1,10 @@
 {
-  "versionCode": 3110,
-  "versionName": "1000",
-  "changelog": "果剧社 1000（versionCode 3110）\n\n版本号改用新规则：本版 1000，之后大更新 1001、1002……到 1010 后跳 1020，依此类推到 1090 后进 2000；小修用 1000.1 这类小数。软件更新仍按 versionCode 比较（3110 > 3109），旧版 3.3.38 能正常收到本次更新提示。\n\n按上传源码原样打包（上传包 sha256 f6ddfde3692f8ed62036900d3de5645f9f7eb022a706ea0bb61cbda7c86aa84b），无编译修复；交付源码与上传包完全一致。仅打包时版本号设为 1000 / 3110，Media3 依赖缓存从本机既有构建目录复用，未改源码。\n\n与 3.3.38（3109）相比：改 16 个文件、少 7 个文件（TV 远程模块 LocalService/Pairing/RemoteAuth/TvSettings 及 3 个 TV 模块工具脚本），主要变化：\n\n- 改为纯手机版形态：移除 TV/leanback 入口、TV banner 与手机遥控（扫码连接、用手机输入、遥控设置分区、本地服务），Ui.isTv 恒 false、isPhone 恒 true。\n- 账号：账号页新增「退出到游客」/「红果登录」入口，登录后自动拉取资料与同步，登录过期标记可清除；预约状态在账号切换后自动刷新（半屏详情与我的页缓存失效重拉）。\n- 弹幕：时长未知时也能投放已带时间轴的弹幕；弹幕设置改为同步落盘（commit），杀进程不丢设置。\n- Core 预约取消：按预约实际所在态（已上线/未上线）发取消与回读确认，修取消可能假失败；Core 双 ABI 已按本包源码重编，内置 Core 仍为 1.4.4。\n\n同包名 ink.pengfei.lvguo、同签名，覆盖安装，登录/收藏/设置保留。未真机测试。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3110/lvguo-core-1000-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3110/lvguo-core-1000-guojushe-source.zip",
-  "sha256": "bb78b104b9d8cc0d477d70e11a914a95fc8c18f2195ee97e098690a1c657e843",
+  "versionCode": 3111,
+  "versionName": "1001",
+  "changelog": "果剧社 1001（versionCode 3111）\n\n大更新：播放器手势与控制栏重做。按上传源码打包，与 1000（3110）相比共改 5 个 Java 文件（PlaybackHostActivity、IconDrawable、IconView、PlayerGestureGuide、ProgressTrack）：\n\n- 全屏手势改为上下滑切集、左右横滑调进度（刷剧同样支持横滑调进度），边缘 20dp 防误触；长按左/右半屏 3× 倒退/加速。\n- 侧边亮度/音量按钮：按住上下拖动实时调节，轻点音量钮一键静音；锁屏按钮移到顶栏，锁定后禁用点击与滑动手势、仅保留解锁。\n- 播放器控制栏重排：竖屏底部播放/下一集 + 选集/倍速/弹幕，横屏底部播放/下一集/弹幕 + 选集/倍速/清晰度/全屏；顶栏时间电量/收藏/锁定/更多排布调整，遮罩渐变更柔和。\n- 手势引导层与图标同步更新，与真实手势一致。\n\n打包时最小编译修复（上传源码 11 处编译错误，均在 PlaybackHostActivity）：feedLongPressTask 改方法引用避免非法前向引用；未定义的 videoWidthPx 改用已有 phoneSurfaceW；补 safeInsetTopPx()。其余代码未改，配套源码与上传包仅此 1 个文件不同。\n\nCore 未改动，沿用 1000 内置 Core 1.4.4 双 ABI（arm64 + armeabi-v7a）。同包名、同签名，覆盖安装，登录/收藏/设置保留。未真机测试。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3111/lvguo-core-1001-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3111/lvguo-core-1001-guojushe-source.zip",
+  "sha256": "8623e726c138e3c2703a35dc3998cfebeefdd754b274ca5262e2735439f3d4f5",
   "size": 9089594,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3110"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3111"
 }
