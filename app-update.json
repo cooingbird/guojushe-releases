@@ -1,10 +1,10 @@
 {
-  "versionCode": 3111,
-  "versionName": "1001",
-  "changelog": "果剧社 1001（versionCode 3111）\n\n大更新：播放器手势与控制栏重做。按上传源码打包，与 1000（3110）相比共改 5 个 Java 文件（PlaybackHostActivity、IconDrawable、IconView、PlayerGestureGuide、ProgressTrack）：\n\n- 全屏手势改为上下滑切集、左右横滑调进度（刷剧同样支持横滑调进度），边缘 20dp 防误触；长按左/右半屏 3× 倒退/加速。\n- 侧边亮度/音量按钮：按住上下拖动实时调节，轻点音量钮一键静音；锁屏按钮移到顶栏，锁定后禁用点击与滑动手势、仅保留解锁。\n- 播放器控制栏重排：竖屏底部播放/下一集 + 选集/倍速/弹幕，横屏底部播放/下一集/弹幕 + 选集/倍速/清晰度/全屏；顶栏时间电量/收藏/锁定/更多排布调整，遮罩渐变更柔和。\n- 手势引导层与图标同步更新，与真实手势一致。\n\n打包时最小编译修复（上传源码 11 处编译错误，均在 PlaybackHostActivity）：feedLongPressTask 改方法引用避免非法前向引用；未定义的 videoWidthPx 改用已有 phoneSurfaceW；补 safeInsetTopPx()。其余代码未改，配套源码与上传包仅此 1 个文件不同。\n\nCore 未改动，沿用 1000 内置 Core 1.4.4 双 ABI（arm64 + armeabi-v7a）。同包名、同签名，覆盖安装，登录/收藏/设置保留。未真机测试。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3111/lvguo-core-1001-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3111/lvguo-core-1001-guojushe-source.zip",
-  "sha256": "8623e726c138e3c2703a35dc3998cfebeefdd754b274ca5262e2735439f3d4f5",
-  "size": 9089594,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3111"
+  "versionCode": 3112,
+  "versionName": "1002",
+  "changelog": "果剧社 1002（versionCode 3112）\n\n大更新：播放器手势与竖屏控制行调整（基于上传源码打包，并按要求重点排查、修复播放器手势误触）。\n\n上传包本身的变化：\n- 竖屏底部控制行增加「全屏」按钮（横版视频进入横屏）。\n- 竖滑切集改为画面/弹幕跟随拖动（带阻尼与边界阻力），切集阈值降低，更跟手。\n- 横滑调进度从手势激活点重新锚定，消除激活瞬间跳秒；激活阈值 22dp。\n- 顶栏/底栏空白区不再触发双击暂停/长按倍速；边缘防误触区扩大（左右、顶部、底部含系统栏/手势条安全区）。\n- 滑动激活时清除点按/长按残留状态，避免一个手势叠加另一个。\n\n手势防误触排查修复（与上传包相比改动 5 个文件：PlaybackHostActivity、Ui、ProgressTrack、PhoneDrawer、PlayerGestureGuide）：\n- 编译修复：刷剧长按任务前向引用改方法引用（上传包带回的 7 处编译错误）。\n- 竖版视频隐藏「全屏」死按钮，只有横版视频才显示；不再点按无反应。\n- 刷剧横滑进度、长按倍速/倒退补上 HUD 提示（此前刷剧无任何反馈）。\n- 双击暂停要求两次点按距离不超过 72dp，远距离连点不再误判双击。\n- 滑动手势不能从顶栏、标题、底栏、进度条、按钮上起手；刷剧滑动/长按不能从「全屏观看」、中央播放钮、进度线、错误/加载层上起手。\n- 长按中第二指按下：结束长按并清掉滑动状态，剩余手指不能再叠加切集/seek（正式播放与刷剧一致）。\n- 长按中断（弹窗/抽屉/引导层/切集等）恢复原暂停状态，原本暂停不会被播起来；引导层打开前先保存播放状态并清触摸状态。\n- 详情半屏打开时清掉竖滑位移，画面不再停在拖动位置。\n- 横滑 seek 目标钳制到片尾前 300ms，不再滑到正好片尾触发播完/自动下一集；回退 seek 清除结束态；拖回起点附近（<500ms）松手不提交，避免弹幕无意义重同步。刷剧横滑同样锚定激活点、不跳秒。\n- 方向锁定更严格（刷剧阈值与比例提高到与正式播放一致），竖滑画面位移扣除激活阈值，激活瞬间不再跳一截。\n- 侧边亮度/音量钮：移动超过 10dp 才算拖动，横向滑开松手不再误静音/误步进；第二指按下取消本次点按动作。\n- 按钮长按后松手不再触发点击（点按限时 600ms）；弹幕按钮长按真正打开弹幕设置（此前长按是死功能）；侧边按钮无障碍点击不再可能崩溃。\n- 进度条：第二指按下取消拖动不提交，松手只认起始手指；抽屉拖拽第二指按下回弹取消；详情半屏拖拽忽略第二指；手势引导层滚动松手不再误关。\n- 锁定状态下加载层点按不再触发重试/切换控制层，只保留解锁。\n- 锁屏时清掉进行中的滑动/点按状态。\n\n说明：\n- 内置 Core 1.4.4（双 ABI arm64-v8a + armeabi-v7a，与 1001 相同，未改 Core）；检查 Core 更新仍可下载 1.4.5 核心重启生效。\n- 同包名 ink.pengfei.lvguo、同签名，可覆盖安装；软件更新走 GH-Proxy → GHFast → GitHub 官方自动下载。\n- 未真机测试，请在设备上重点试：单点/双击（近距离与远距离）、左右半屏长按、竖滑切集松手不切、横滑拖回松手、侧边亮度/音量拖动与滑开松手、锁屏、按钮长按松手、进度条双指、刷剧全屏观看按钮与横滑 HUD、竖版视频无全屏按钮。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3112/lvguo-core-1002-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3112/lvguo-core-1002-guojushe-source.zip",
+  "sha256": "b65602325ea170e1b2808607956ee7f59e10a8c206ab8836456181e17cc968e6",
+  "size": 9093690,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3112"
 }
