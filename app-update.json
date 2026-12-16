@@ -1,10 +1,10 @@
 {
-  "versionCode": 3108,
-  "versionName": "3.3.37",
-  "changelog": "果剧社 3.3.37（versionCode 3108）\n\n按上传的 3.3.36-fixed 源码打包。与 3.3.36（3107）相比共改 5 个文件：\n\n- 构建脚本 versionCode 改为随版本号自动推导（major×10000+minor×100+patch，未显式指定时生效），默认版本名更新为 3.3.36；发布工作流同步推导并只升不降，避免写死 versionCode 导致「发现新版本」不触发。本包按发布序列显式使用 versionCode 3108。\n- Core 两处复杂类型抽为类型别名、日历函数加 clippy 放行、预约 id 去掉无用初值、标签映射简写（纯代码整理，无行为变化）。\n- SDK 头文件补 `lvguo_free_string` 旧命名别名声明，兼容老宿主。\n\n3.3.36 的登录修复完整保留：退出时主文件与 session.json.bak 一起删、在途 Set-Cookie 不能写回、同步合并节流。内置 Core 1.4.4（双 ABI 重编）。\n\n同包名、同签名，覆盖安装，登录/收藏/设置保留。未真机测试。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3108/lvguo-core-3.3.37-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3108/lvguo-core-3.3.37-guojushe-source.zip",
-  "sha256": "b155fb23b23aa5097765e70aae25c2921ab74f136a54372eb92e9f983ec708ef",
+  "versionCode": 3109,
+  "versionName": "3.3.38",
+  "changelog": "果剧社 3.3.38（versionCode 3109）\n\n按上传源码原样打包（上传包 sha256 8e8fad584dcb1871a571db7c729c30d76f96c893976b44a26fd1a42f198ca93f），无编译修复、无缺失文件；仅版本号升为 3.3.38 / 3109。交付源码与上传包逐文件一致，仅剔除 5 个 __pycache__/*.pyc 缓存文件。\n\n与 3.3.37（3108）相比共改 5 个文件：\n\n- 刷剧进度续播：刷走再刷回同一部剧时，记住本轮刷剧的集数、进度与 vid 并续播（预加载也优先用本轮进度）；只有第 1 集进度（positionMs>0）也算有历史，不再从头播。\n- 弹幕更密更满：弹幕左右边距改为 0（刷剧、竖屏播放器、横屏全宽）；待投放队列上限由 max(4, cap/2) 提到 max(24, cap×2)，排队过期由 3.5 秒延到 8 秒，等待超 2.5 秒强制放进最不拥挤的轨道；同轨间距收紧、行高由字号 1.55 倍降到 1.38 倍。\n- 删除「底部迷你进度条」设置：手机设置页与 TV 设置里的该开关已移除，播放页底部迷你进度条不再显示。\n- 软件更新版本解析：Release tag 若为 vX.Y.Z 形式，按 X×10000+Y×100+Z 推导 versionCode；app-v3109 这类 tag 仍走原有数字解析。\n\n内置 Core 1.4.4（双 ABI arm64-v8a + armeabi-v7a，与 3108 相同 .so，Core 源码未变）。同包名 ink.pengfei.lvguo、同签名，覆盖安装，登录/收藏/设置保留。未真机测试。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3109/lvguo-core-3.3.38-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3109/lvguo-core-3.3.38-guojushe-source.zip",
+  "sha256": "f5b68abda43935e7d8e355943835dde22db03673e490f9b11aab203f72c7d561",
   "size": 9105978,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3108"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3109"
 }
