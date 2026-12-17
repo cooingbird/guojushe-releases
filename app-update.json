@@ -1,10 +1,10 @@
 {
-  "versionCode": 3117,
-  "versionName": "1007",
-  "changelog": "果剧社 1007（versionCode 3117）\n\n1007 修复两处：① 切集/暂停恢复后弹幕有时不出现、要点一下屏幕才出来的时钟衔接问题；② 出品方（公司）信息与旗下作品接口失败/不全的问题。\n\n一、弹幕：恢复播放自动续上时钟，不再需要点屏幕\n- 根因：暂停/切集时弹幕时钟被置停，恢复时只重画一帧没有把时钟重新跑起来，帧循环断开，\n  只能靠点击屏幕触发重新布局才唤醒。\n- DanmakuView 解除暂停时从暂停位置重新启动时钟；宿主 refreshPauseState 在首帧到达、暂停恢复、\n  缓冲结束、关闭面板时按真实播放位置再对齐一次弹幕时钟。\n- 500ms tick 在播放器未就绪时不再丢掉定时器续订；暂停/缓冲/面板期间不再强行把弹幕时钟拉起来。\n- HGTV 轨道调度、防重叠、聚合、中央突出、特效、图集绘制逻辑均未改动。\n\n二、出品方：详情稳定 + 点出品方能查到完整作品\n- 详情主创/出品方列表 celebrity_list 偶发超时自动重试一次；空结果只短缓存（30 秒），\n  cast 为空的详情只短缓存（60 秒），不再把一次失败钉满整个缓存周期；Java 端空 cast 详情只缓存 5 秒。\n- 出品方作品改走「名称归一化（去括号、去有限公司/文化传媒/影视文化等后缀）→ App 搜索每页 50 条 +\n  官网搜索补量 → 并发拉详情/主创按出品方字段归一化核对」；匹配不到时回退未过滤候选，避免整页空白。\n- 分页 has_more 兼容布尔/数字；主创（演员）查询路径保持原样。\n\n三、质量\n- Rust Core 重新交叉编译（arm64-v8a / armeabi-v7a），Java 宿主层全量编译 0 错误。\n- APK：package ink.pengfei.lvguo，versionCode 3117 / versionName 1007，同签名（SHA-256 89cc7b1d…934f21），\n  可直接覆盖 1006，数据不丢。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3117/lvguo-core-1007-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3117/lvguo-core-1007-guojushe-source.zip",
-  "sha256": "1f1a0203336deadd9af201a2d6e00f59c102d684a03d39e6ba20161fb19876cf",
+  "versionCode": 3118,
+  "versionName": "1008",
+  "changelog": "# 1008 更新说明（versionCode 3118）\n\n## 弹幕显示层照搬 HGTV 原版驱动方式\n对照 HGTV 开源仓库 `dev` 分支的 `DanmakuView.kt`，把弹幕视图从普通 View 改为与 HGTV 相同的实现：\n\n- 使用 **TextureView** 承载弹幕层（透明、不参与触摸）。\n- 使用 **Choreographer 帧回调** 驱动绘制，每帧通过 `lockCanvas()` 直接拿到画布交给渲染器，不再依赖普通 View 的 `invalidate()/onDraw()` 重绘链路。\n- 绘制时传入 VSync 的 `frameTimeNanos`，弹幕位置按 V-Sync 时间戳推算，减少帧抖动，滚动更顺滑。\n- 每帧清成透明后重绘，避免残留上一帧；Surface 切换/重建瞬间拿不到画布时会自动在下一帧重试，帧循环不会中断。\n- 生命周期（挂载/卸载、可见性、窗口可见性、Surface 创建/尺寸变化/销毁）按 HGTV 的方式停止和重启帧回调与渲染器状态。\n\n修复现象：进入播放页、切换下一集/上一集、横竖屏切换后，弹幕偶尔不出现、必须点一下屏幕（触发重新布局）才显示的问题；同时改善弹幕滚动不够丝滑的情况。渲染器的轨道、防重叠、聚合、中央突出、特效与图集逻辑本次未改动。\n\n## 其他\n- 代码版本：1008（versionCode 3118），Core 版本 1.4.4 不变。",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3118/lvguo-core-1008-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3118/lvguo-core-1008-guojushe-source.zip",
+  "sha256": "6f78c4eb8422dfb44bf9b510736d5017d0d2eb16bd33ceabc7eb35a3cb9229af",
   "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3117"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3118"
 }
