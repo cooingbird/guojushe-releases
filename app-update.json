@@ -1,10 +1,10 @@
 {
-  "versionCode": 3115,
-  "versionName": "1005",
-  "changelog": "果剧社 1005（versionCode 3115）\n\n本次为 1004 弹幕移植的补全修复：播放器内弹幕设置与系统设置完全同步，并补齐 HGTV「弹幕特效」。\n\n一、播放器内弹幕设置重做（与「设置 → 弹幕」同一套键、同一套选项）\n- 手机播放页「更多 → 弹幕设置」单页抽屉改为新版：弹幕显示、显示行数（0~6 行七档）、重复合并（关闭 / ×2~×10）、聚合弹幕上中央、弹幕特效、文字大小（60%~200% 连续滑块）、不透明度（20%~100% 连续滑块）、滚动速度、弹幕密度、背景样式、文字描边；全部直接读写与设置页相同的 dm_* 偏好，改完立即在画面上生效。\n- TV 播放页「更多 → 弹幕设置」同步为：显示行数、文字大小百分比、不透明度百分比、重复合并当前值、聚合弹幕上中央、弹幕特效等，不再显示旧的「显示区域 / 小中大字号 / 四档透明度」。\n- 播放器内「恢复默认」与设置页「恢复默认」写入同一套默认值（5 行、字号 100%、透明度 100%、合并阈值 2、中央突出与特效开启等）。\n\n二、补齐 HGTV 弹幕特效（effectsEnabled）\n- 新增「弹幕特效」开关（设置 → 弹幕、TV 设置、手机播放页弹幕抽屉、TV 播放页弹幕菜单四处一致）。\n- 开启后，中央突出显示的计数「×N」按 HGTV 规则随数量变化：条数越多颜色由白升温到暖黄 #FFC857 再到橙红 #FF5722，字号从 1.0 放大到 1.4 倍；达到 20 条后每次 +1 触发 420ms 的 1.0 → 1.6 倍平滑脉冲。\n- 关闭后计数恢复纯白、固定字号，无脉冲。\n\n三、弹幕算法/显示层\n- 保留 1004 的七档行数、重复聚合（保守归一化 + 20 秒窗口分轮）、中央突出显示槽位与停留策略、连续字号/透明度、0.75x/1x/1.5x 速度、旧设置自动迁移。\n- 数据源仍为内置番茄评论接口（Rust Core），与 1004 一致。\n\n四、质量验证\n- Java 宿主层全量 javac 编译 0 错误；Rust Core 未改（1.4.4，双 ABI）。\n- APK：package ink.pengfei.lvguo，versionCode 3115 / versionName 1005，同签名（证书 SHA-256 89cc7b1d…934f21），可直接覆盖安装 1004，数据不丢。\n- 更新通道同前：GH-Proxy → GHFast → GitHub 官方。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3115/lvguo-core-1005-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3115/lvguo-core-1005-guojushe-source.zip",
-  "sha256": "889273f151db43557e3c46e69602c0e8ded490f62629fcca3774cea8df31475b",
-  "size": 9093690,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3115"
+  "versionCode": 3116,
+  "versionName": "1006",
+  "changelog": "果剧社 1006（versionCode 3116）\n\n1006：弹幕显示层整体改为照搬 HGTV 开源实现（DanmakuRenderer + DanmakuSpriteAtlas 逐行移植），\n设置项也与 HGTV 设置页对齐，修复 1004/1005 简化版出现的卡顿、不自然、行数不生效、重叠等问题。\n\n一、显示层：完整移植 HGTV 渲染核心\n- 滚动层按 HGTV 轨道调度：每条轨道固定速度系数（0.86~1.14，同轨同速不追尾），\n  横坐标只由「出生时间 + 轨道速度」推算，不再逐帧累加；暂停/倍速/拖动进度都按媒体时钟精确落位。\n- 防重叠：新弹幕只有在本轨尾部留出安全间距才入场；挤不上就进有界排队队列，超时（4 秒）丢弃，\n  绝不强行叠轨。屏上最多 轨道数×4 条，出屏立即回收。\n- 显示方式（0~6 行）严格按 HGTV layoutLanes：行数 = min(档位行数, 按高度可容纳行数)，\n  不再出现「设置了 5/6 行却只显示一部分」。\n- 重复弹幕聚合（HGTV repeatGroups）：保守归一化（NFKC、折叠连续语气字、去首尾标点）、\n  20 秒空闲窗口分轮，达到阈值才合并为「原文 ×N」；未达阈值的照常逐条滚动。\n- 中央突出显示（HGTV planHighlights）：按行数占 1~3 个槽位，槽位满时更大计数替换最小的，\n  同文本互斥，停留时间从最后一次 +1 起算 7 秒；带底板与聚合计数「×N」随播放进度增长。\n- 弹幕特效（HGTV effectsEnabled）：计数随条数升温变色（白 → #FFC857 → #FF5722）、\n  字号 1.0→1.4 倍，达到 20 条后每次 +1 触发 420ms 的 1.0→1.6 倍脉冲。\n- 性能：弹幕文字由后台线程统一绘制进透明图集，前台每帧只贴图；图集缺失时才回退 drawText，\n  新图集构建完成才替换旧图集，滚动中不闪退不消失。\n\n二、设置项：与 HGTV 设置页一致（设置页 / 播放页抽屉 / TV 菜单三处同步）\n- 显示方式：0~6 行（七档）\n- 弹幕速度：慢速 0.75x / 标准 1x / 快速 1.5x\n- 相同弹幕聚合：开关（默认开启）+ 聚合条数 2~10（默认 2 条）\n- 开启弹幕特效：开关（默认开启）\n- 弹幕大小：60%~200% 连续滑块（步长 10%）\n- 弹幕透明度：20%~100% 连续滑块（步长 10%）\n- 旧版 dm_area / dm_size / dm_alpha / dm_merge 设置首次启动自动迁移；旧「密度 / 背景 / 描边」已下线。\n\n三、数据源\n- 仍为内置番茄评论接口（Rust Core 1.4.4，未改）；解析后整表交给渲染器按媒体时钟调度。\n\n四、质量\n- Java 宿主层全量 javac 编译 0 错误。\n- APK：package ink.pengfei.lvguo，versionCode 3116 / versionName 1006，同签名（SHA-256 89cc7b1d…934f21），\n  可直接覆盖 1004/1005，数据不丢。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3116/lvguo-core-1006-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3116/lvguo-core-1006-guojushe-source.zip",
+  "sha256": "59000f6ff31585e0b8eedd8fe186ec58e632d7d78ec079cb9c0c9b202ed5001b",
+  "size": 9097786,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3116"
 }
