@@ -1,10 +1,10 @@
 {
-  "versionCode": 3125,
-  "versionName": "1015",
-  "changelog": "# v1015 更新说明\n\n## 弹幕回退到 1013 版本\n\n1014 对弹幕显示层、设置和快捷操作的重做导致弹幕闪烁，本版将弹幕相关代码整体回退到 1013：\n\n- 弹幕视图恢复为旧的 `DanmakuView`，删除 1014 引入的 `DanmakuSurfaceView`（SurfaceView 独立图层）与 `PhoneDanmakuSize`。\n- 弹幕渲染器回退到 1013：恢复整屏清屏，去掉 1014 新增的局部清屏带、顶部文字锚点和 120dp 底部避让。\n- 播放页弹幕按钮、弹幕设置面板、手机设置页弹幕分组与预览条均恢复为 1013 的行为与样式（字号 60%~200%、开关式弹幕按钮）。\n- 其余非弹幕功能（手势、横屏纵滑换集、底部导航点击、出品方接口）保持与 1013 一致。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3125/lvguo-core-1015-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3125/lvguo-core-1015-guojushe-source.zip",
-  "sha256": "1e8e3ec57f24845f35b32d295a3a18a241de7d17157ddddef22b6a316411760e",
-  "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3125"
+  "versionCode": 3126,
+  "versionName": "1015.1",
+  "changelog": "# 果剧社 1015.1 更新说明\n\n1015 审计后的小版本修复（versionCode 3126，内置 Core 1.4.6 双架构）。\n\n## 播放器手势防误触（恢复 1002 阈值）\n- 纵滑换集/换剧不再轻 flick 就触发：锁定需 22dp（刷剧 16dp）+ 主轴 1.4 倍；提交需位移 56dp（刷剧 72dp），或 36dp（刷剧 48dp）且速度达 400dp/s（刷剧 450dp/s）。\n- 第二指落下取消当前手势不提交，避免指针切换坐标跳变误 seek/误换集；系统取消（下拉通知栏等）横滑不再提交进度。\n- 双击要求两点距离 ≤72dp，第二次按下取消待发单击，按住超 350ms 不算单击。\n- 横滑调进度以锁定点为锚、幅度封顶 25~90 秒，变化小于 500ms 不提交。\n- 侧边亮度/音量恢复轻点：音量钮轻点静音/恢复、亮度钮轻点循环档位；滑开、第二指不误触发；亮度下限 0.01 不再黑屏。\n- 竖版视频隐藏全屏按钮后，切回横版视频按钮恢复显示。\n- 详情/暂停/切走刷剧时统一中断手势，临时倍速、纵滑偏移、侧边提示不残留。\n\n## 弹幕\n- 倍速/长按 2 倍速时弹幕时钟立即换速，不再周期性跳变。\n- 改字号后旧尺寸贴图不再被当新尺寸使用。\n- 图集只预取在屏与未来 3 秒的突出弹幕，不再每秒全量重建。\n- 聚合开关关闭再打开记住原阈值；未达阈值的弹幕用各自原文，不被改字。\n- 退后台弹幕时钟暂停，回来不按未来位置排程。\n\n## 出品方与更新\n- 出品方作品核对无一命中时返回空，不再把未过滤的搜索结果冒充该公司作品；只认出品/制作等公司角色，演员同名不算。Core 版本升至 1.4.6，高于已发布的热更新 1.4.5，修复能真正生效。\n- 演员显式 kind/encryptedId 优先，不再被启发式误判成公司。\n- 回前台时软件更新检查不再越过休息模式/销毁状态守卫。\n\n未真机测试。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3126/lvguo-core-1015.1-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3126/lvguo-core-1015.1-guojushe-source.zip",
+  "sha256": "358ad851f158836e3fce9eb1d3a124ca77b5a95ab60dd00d8950c72d8c5400f9",
+  "size": 9126458,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3126"
 }
