@@ -4,7 +4,7 @@
   "changelog": "果剧社 1003（versionCode 3113）\n\n小版本修复：播放器横滑进度「预览位置」与「实际跳转位置」不一致。\n\n修复内容：\n- 横滑调进度时，HUD 预览的目标时间此前未按「片尾前 300ms」钳制，而松手真正 seek 时做了钳制。这导致滑到片尾附近时，预览显示的时间与松手后实际跳转的位置相差约 300ms（显示到片尾、实际落到片尾前）。现已让预览目标与提交目标统一钳制到片尾前 300ms，正式播放与刷剧（刷刷）两种模式均已修复。\n- 该修复与 1002 changelog 中「横滑 seek 目标钳制到片尾前 300ms，不再滑到正好片尾触发播完/自动下一集」的约定保持一致，补齐了预览环节的遗漏。\n\n质量验证：\n- Rust 核心：cargo test --all-targets 全部通过（74 项单元测试 + 集成测试），cargo check 通过。\n- Java 宿主层：使用完整构建链（aapt2 + media3 依赖 + javac）编译，0 错误；已重新dex、对齐、签名产出 APK，v1/v2/v3 签名校验通过。\n- 1003 APK versionCode=3113 / versionName=1003，双 ABI（arm64-v8a + armeabi-v7a），内置 Core 1.4.4（未改 Core）。\n\n说明：\n- 同包名 ink.pengfei.lvguo、同签名，可覆盖安装；软件更新走 GH-Proxy → GHFast → GitHub 官方自动下载。\n- 1002 的手势修复「未真机测试」，本版仅针对可静态验证的预览/提交不一致做了定点修复，仍建议在设备上重点试：横滑拖到片尾附近时的预览与跳转一致性。",
   "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3113/lvguo-core-1003-guojushe.apk",
   "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3113/lvguo-core-1003-guojushe-source.zip",
-  "sha256": "faa7be3c7702a65305c2128d48856d8e579fdb39d231ea0503930d5b1582fe60",
+  "sha256": "b9cbd9684a6a7dbf830406ef153b13c120c7bc800c7b7458b5021ab4d623118e",
   "size": 9081402,
   "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3113"
 }
