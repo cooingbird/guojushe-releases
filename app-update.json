@@ -1,10 +1,10 @@
 {
-  "versionCode": 3112,
-  "versionName": "1002",
-  "changelog": "果剧社 1002（versionCode 3112）\n\n大更新：播放器手势与竖屏控制行调整（基于上传源码打包，并按要求重点排查、修复播放器手势误触）。\n\n上传包本身的变化：\n- 竖屏底部控制行增加「全屏」按钮（横版视频进入横屏）。\n- 竖滑切集改为画面/弹幕跟随拖动（带阻尼与边界阻力），切集阈值降低，更跟手。\n- 横滑调进度从手势激活点重新锚定，消除激活瞬间跳秒；激活阈值 22dp。\n- 顶栏/底栏空白区不再触发双击暂停/长按倍速；边缘防误触区扩大（左右、顶部、底部含系统栏/手势条安全区）。\n- 滑动激活时清除点按/长按残留状态，避免一个手势叠加另一个。\n\n手势防误触排查修复（与上传包相比改动 5 个文件：PlaybackHostActivity、Ui、ProgressTrack、PhoneDrawer、PlayerGestureGuide）：\n- 编译修复：刷剧长按任务前向引用改方法引用（上传包带回的 7 处编译错误）。\n- 竖版视频隐藏「全屏」死按钮，只有横版视频才显示；不再点按无反应。\n- 刷剧横滑进度、长按倍速/倒退补上 HUD 提示（此前刷剧无任何反馈）。\n- 双击暂停要求两次点按距离不超过 72dp，远距离连点不再误判双击。\n- 滑动手势不能从顶栏、标题、底栏、进度条、按钮上起手；刷剧滑动/长按不能从「全屏观看」、中央播放钮、进度线、错误/加载层上起手。\n- 长按中第二指按下：结束长按并清掉滑动状态，剩余手指不能再叠加切集/seek（正式播放与刷剧一致）。\n- 长按中断（弹窗/抽屉/引导层/切集等）恢复原暂停状态，原本暂停不会被播起来；引导层打开前先保存播放状态并清触摸状态。\n- 详情半屏打开时清掉竖滑位移，画面不再停在拖动位置。\n- 横滑 seek 目标钳制到片尾前 300ms，不再滑到正好片尾触发播完/自动下一集；回退 seek 清除结束态；拖回起点附近（<500ms）松手不提交，避免弹幕无意义重同步。刷剧横滑同样锚定激活点、不跳秒。\n- 方向锁定更严格（刷剧阈值与比例提高到与正式播放一致），竖滑画面位移扣除激活阈值，激活瞬间不再跳一截。\n- 侧边亮度/音量钮：移动超过 10dp 才算拖动，横向滑开松手不再误静音/误步进；第二指按下取消本次点按动作。\n- 按钮长按后松手不再触发点击（点按限时 600ms）；弹幕按钮长按真正打开弹幕设置（此前长按是死功能）；侧边按钮无障碍点击不再可能崩溃。\n- 进度条：第二指按下取消拖动不提交，松手只认起始手指；抽屉拖拽第二指按下回弹取消；详情半屏拖拽忽略第二指；手势引导层滚动松手不再误关。\n- 锁定状态下加载层点按不再触发重试/切换控制层，只保留解锁。\n- 锁屏时清掉进行中的滑动/点按状态。\n\n说明：\n- 内置 Core 1.4.4（双 ABI arm64-v8a + armeabi-v7a，与 1001 相同，未改 Core）；检查 Core 更新仍可下载 1.4.5 核心重启生效。\n- 同包名 ink.pengfei.lvguo、同签名，可覆盖安装；软件更新走 GH-Proxy → GHFast → GitHub 官方自动下载。\n- 未真机测试，请在设备上重点试：单点/双击（近距离与远距离）、左右半屏长按、竖滑切集松手不切、横滑拖回松手、侧边亮度/音量拖动与滑开松手、锁屏、按钮长按松手、进度条双指、刷剧全屏观看按钮与横滑 HUD、竖版视频无全屏按钮。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3112/lvguo-core-1002-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3112/lvguo-core-1002-guojushe-source.zip",
-  "sha256": "b65602325ea170e1b2808607956ee7f59e10a8c206ab8836456181e17cc968e6",
-  "size": 9093690,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3112"
+  "versionCode": 3113,
+  "versionName": "1003",
+  "changelog": "果剧社 1003（versionCode 3113）\n\n小版本修复：播放器横滑进度「预览位置」与「实际跳转位置」不一致。\n\n修复内容：\n- 横滑调进度时，HUD 预览的目标时间此前未按「片尾前 300ms」钳制，而松手真正 seek 时做了钳制。这导致滑到片尾附近时，预览显示的时间与松手后实际跳转的位置相差约 300ms（显示到片尾、实际落到片尾前）。现已让预览目标与提交目标统一钳制到片尾前 300ms，正式播放与刷剧（刷刷）两种模式均已修复。\n- 该修复与 1002 changelog 中「横滑 seek 目标钳制到片尾前 300ms，不再滑到正好片尾触发播完/自动下一集」的约定保持一致，补齐了预览环节的遗漏。\n\n质量验证：\n- Rust 核心：cargo test --all-targets 全部通过（74 项单元测试 + 集成测试），cargo check 通过。\n- Java 宿主层：使用完整构建链（aapt2 + media3 依赖 + javac）编译，0 错误；已重新dex、对齐、签名产出 APK，v1/v2/v3 签名校验通过。\n- 1003 APK versionCode=3113 / versionName=1003，双 ABI（arm64-v8a + armeabi-v7a），内置 Core 1.4.4（未改 Core）。\n\n说明：\n- 同包名 ink.pengfei.lvguo、同签名，可覆盖安装；软件更新走 GH-Proxy → GHFast → GitHub 官方自动下载。\n- 1002 的手势修复「未真机测试」，本版仅针对可静态验证的预览/提交不一致做了定点修复，仍建议在设备上重点试：横滑拖到片尾附近时的预览与跳转一致性。",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3113/lvguo-core-1003-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3113/lvguo-core-1003-guojushe-source.zip",
+  "sha256": "faa7be3c7702a65305c2128d48856d8e579fdb39d231ea0503930d5b1582fe60",
+  "size": 9081402,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3113"
 }
