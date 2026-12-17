@@ -1,10 +1,10 @@
 {
-  "versionCode": 3119,
-  "versionName": "1009",
-  "changelog": "# 1009 更新说明\n\n- 修复横屏弹幕字号过小、看不清的问题：手机端弹幕字号改为与 HGTV 原版一致的“屏幕长边基准”，横竖屏字号一致，最小字号下限同步调整为 4dp。\n- 修复横屏弹幕速度看起来过快、竖屏正常横屏很怪的问题：横屏字号恢复后，弹幕速度与字号的比例同步回到 HGTV 原版（标准档横穿屏幕 6 秒），横竖屏观感一致。\n- 弹幕轨道、防重叠、聚合、中央突出、特效、图集渲染逻辑均未改动；电视端字号基准保持原样。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3119/lvguo-core-1009-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3119/lvguo-core-1009-guojushe-source.zip",
-  "sha256": "4837d1b43cd715895fd930b89ad3b065f788041340200979dcc34c989c90bc33",
+  "versionCode": 3121,
+  "versionName": "1011",
+  "changelog": "# 1011 更新说明\n\n- 弹幕字号完全照搬 HGTV 源码（手机端）：\n  - 渲染缩放改为与 HGTV `PhoneDanmakuSize.renderScale` 一致：设置页 100% 对应 0.6 倍字号基准（`DanmakuStyle.SCALE_MIN`），默认字号与 HGTV 原版完全相同（之前按 1.0 倍渲染，整体大了约 1.67 倍）。\n  - 最小字号恢复为 HGTV 源码默认的 10dp（去掉上一版临时加的 4dp 下限）。\n  - 字号基准仍按屏幕长边计算（`scroll` 横竖屏字号一致），公式与 HGTV `DanmakuRenderer.baseSizeFor` 完全一致：`长边 × 3.4%`，夹在 `18dp ~ 34dp` 之间。\n  - 设置页预览字号基准同步为 18dp（100% 时与播放页实际字号一致）。\n- 电视端字号逻辑保持不变。\n- 同时包含 1010 的全部播放器手势改造：双击暂停/播放、左右长按临时 2 倍速、中间长按播放设置、横滑拖进度（松手提交）、纵滑换集，以及 HGTV 风格手势提示（顶部胶囊提示、中央亮度/音量百分比 + 侧边竖条）。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3121/lvguo-core-1011-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3121/lvguo-core-1011-guojushe-source.zip",
+  "sha256": "d146d70b7dbbcc6d3b32d0f163fe6165274fc9a51ed1e87e0221c784a4d672e0",
   "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3119"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3121"
 }
