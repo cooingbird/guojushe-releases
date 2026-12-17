@@ -1,10 +1,10 @@
 {
-  "versionCode": 3118,
-  "versionName": "1008",
-  "changelog": "# 1008 更新说明（versionCode 3118）\n\n## 弹幕显示层照搬 HGTV 原版驱动方式\n对照 HGTV 开源仓库 `dev` 分支的 `DanmakuView.kt`，把弹幕视图从普通 View 改为与 HGTV 相同的实现：\n\n- 使用 **TextureView** 承载弹幕层（透明、不参与触摸）。\n- 使用 **Choreographer 帧回调** 驱动绘制，每帧通过 `lockCanvas()` 直接拿到画布交给渲染器，不再依赖普通 View 的 `invalidate()/onDraw()` 重绘链路。\n- 绘制时传入 VSync 的 `frameTimeNanos`，弹幕位置按 V-Sync 时间戳推算，减少帧抖动，滚动更顺滑。\n- 每帧清成透明后重绘，避免残留上一帧；Surface 切换/重建瞬间拿不到画布时会自动在下一帧重试，帧循环不会中断。\n- 生命周期（挂载/卸载、可见性、窗口可见性、Surface 创建/尺寸变化/销毁）按 HGTV 的方式停止和重启帧回调与渲染器状态。\n\n修复现象：进入播放页、切换下一集/上一集、横竖屏切换后，弹幕偶尔不出现、必须点一下屏幕（触发重新布局）才显示的问题；同时改善弹幕滚动不够丝滑的情况。渲染器的轨道、防重叠、聚合、中央突出、特效与图集逻辑本次未改动。\n\n## 其他\n- 代码版本：1008（versionCode 3118），Core 版本 1.4.4 不变。",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3118/lvguo-core-1008-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3118/lvguo-core-1008-guojushe-source.zip",
-  "sha256": "6f78c4eb8422dfb44bf9b510736d5017d0d2eb16bd33ceabc7eb35a3cb9229af",
+  "versionCode": 3119,
+  "versionName": "1009",
+  "changelog": "# 1009 更新说明\n\n- 修复横屏弹幕字号过小、看不清的问题：手机端弹幕字号改为与 HGTV 原版一致的“屏幕长边基准”，横竖屏字号一致，最小字号下限同步调整为 4dp。\n- 修复横屏弹幕速度看起来过快、竖屏正常横屏很怪的问题：横屏字号恢复后，弹幕速度与字号的比例同步回到 HGTV 原版（标准档横穿屏幕 6 秒），横竖屏观感一致。\n- 弹幕轨道、防重叠、聚合、中央突出、特效、图集渲染逻辑均未改动；电视端字号基准保持原样。",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3119/lvguo-core-1009-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3119/lvguo-core-1009-guojushe-source.zip",
+  "sha256": "4837d1b43cd715895fd930b89ad3b065f788041340200979dcc34c989c90bc33",
   "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3118"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3119"
 }
