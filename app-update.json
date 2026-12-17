@@ -1,10 +1,10 @@
 {
-  "versionCode": 3122,
-  "versionName": "1012",
-  "changelog": "# 1012 更新说明\n\n- 修复横屏下上滑 / 下滑无法切换下一集 / 上一集的问题。\n  - 原因：手势状态机移植时给纵滑加了“仅竖屏”限制，横屏把纵滑直接忽略了（HGTV 横屏由 VerticalLandscapePager 负责上下翻集；本应用是单页播放器，横屏也要走同一套纵滑换集）。\n  - 现在横屏同样支持：上滑下一集、下滑上一集，过半页或达到系统最小 fling 速度才触发；顶部 16dp 系统手势区、底部 24dp 导航区和从顶部 64dp 内向下拉仍不接管。\n  - 横屏纵滑同样有画面跟手位移与松手回弹。\n- 其余手势（单击/双击、左右长按 2 倍速、中间长按设置、横滑拖进度）与竖屏行为不变。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3122/lvguo-core-1012-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3122/lvguo-core-1012-guojushe-source.zip",
-  "sha256": "ec551ba5a7d4ee491696086f05da7928605a1659f5b5e4e5b99ec0721693e877",
+  "versionCode": 3123,
+  "versionName": "1013",
+  "changelog": "# 1013 更新说明\n\n- 修复刷剧信息流页面点击底部导航栏（首页 / 刷剧 / 我的）无反应、反而被当成点画面暂停的问题。\n  - 原因：播放器手势层在信息流模式下接管了整屏按下事件，只排除了标题、全屏按钮、中央播放键和进度条，没排除悬浮在其上的底部导航栏。\n  - 现在命中底部导航栏区域时不接播放器手势，触摸交还给导航按钮，点击首页 / 刷剧 / 我的正常切换，不会再误触发暂停。\n- 其余信息流与播放页手势不变。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3123/lvguo-core-1013-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3123/lvguo-core-1013-guojushe-source.zip",
+  "sha256": "9ede1010b375325e0aecc9440f47e0660a601c52a4c4cc5fa48f2a587751065c",
   "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3122"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3123"
 }
