@@ -1,10 +1,10 @@
 {
-  "versionCode": 3116,
-  "versionName": "1006",
-  "changelog": "果剧社 1006（versionCode 3116）\n\n1006：弹幕显示层整体改为照搬 HGTV 开源实现（DanmakuRenderer + DanmakuSpriteAtlas 逐行移植），\n设置项也与 HGTV 设置页对齐，修复 1004/1005 简化版出现的卡顿、不自然、行数不生效、重叠等问题。\n\n一、显示层：完整移植 HGTV 渲染核心\n- 滚动层按 HGTV 轨道调度：每条轨道固定速度系数（0.86~1.14，同轨同速不追尾），\n  横坐标只由「出生时间 + 轨道速度」推算，不再逐帧累加；暂停/倍速/拖动进度都按媒体时钟精确落位。\n- 防重叠：新弹幕只有在本轨尾部留出安全间距才入场；挤不上就进有界排队队列，超时（4 秒）丢弃，\n  绝不强行叠轨。屏上最多 轨道数×4 条，出屏立即回收。\n- 显示方式（0~6 行）严格按 HGTV layoutLanes：行数 = min(档位行数, 按高度可容纳行数)，\n  不再出现「设置了 5/6 行却只显示一部分」。\n- 重复弹幕聚合（HGTV repeatGroups）：保守归一化（NFKC、折叠连续语气字、去首尾标点）、\n  20 秒空闲窗口分轮，达到阈值才合并为「原文 ×N」；未达阈值的照常逐条滚动。\n- 中央突出显示（HGTV planHighlights）：按行数占 1~3 个槽位，槽位满时更大计数替换最小的，\n  同文本互斥，停留时间从最后一次 +1 起算 7 秒；带底板与聚合计数「×N」随播放进度增长。\n- 弹幕特效（HGTV effectsEnabled）：计数随条数升温变色（白 → #FFC857 → #FF5722）、\n  字号 1.0→1.4 倍，达到 20 条后每次 +1 触发 420ms 的 1.0→1.6 倍脉冲。\n- 性能：弹幕文字由后台线程统一绘制进透明图集，前台每帧只贴图；图集缺失时才回退 drawText，\n  新图集构建完成才替换旧图集，滚动中不闪退不消失。\n\n二、设置项：与 HGTV 设置页一致（设置页 / 播放页抽屉 / TV 菜单三处同步）\n- 显示方式：0~6 行（七档）\n- 弹幕速度：慢速 0.75x / 标准 1x / 快速 1.5x\n- 相同弹幕聚合：开关（默认开启）+ 聚合条数 2~10（默认 2 条）\n- 开启弹幕特效：开关（默认开启）\n- 弹幕大小：60%~200% 连续滑块（步长 10%）\n- 弹幕透明度：20%~100% 连续滑块（步长 10%）\n- 旧版 dm_area / dm_size / dm_alpha / dm_merge 设置首次启动自动迁移；旧「密度 / 背景 / 描边」已下线。\n\n三、数据源\n- 仍为内置番茄评论接口（Rust Core 1.4.4，未改）；解析后整表交给渲染器按媒体时钟调度。\n\n四、质量\n- Java 宿主层全量 javac 编译 0 错误。\n- APK：package ink.pengfei.lvguo，versionCode 3116 / versionName 1006，同签名（SHA-256 89cc7b1d…934f21），\n  可直接覆盖 1004/1005，数据不丢。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3116/lvguo-core-1006-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3116/lvguo-core-1006-guojushe-source.zip",
-  "sha256": "59000f6ff31585e0b8eedd8fe186ec58e632d7d78ec079cb9c0c9b202ed5001b",
-  "size": 9097786,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3116"
+  "versionCode": 3117,
+  "versionName": "1007",
+  "changelog": "果剧社 1007（versionCode 3117）\n\n1007 修复两处：① 切集/暂停恢复后弹幕有时不出现、要点一下屏幕才出来的时钟衔接问题；② 出品方（公司）信息与旗下作品接口失败/不全的问题。\n\n一、弹幕：恢复播放自动续上时钟，不再需要点屏幕\n- 根因：暂停/切集时弹幕时钟被置停，恢复时只重画一帧没有把时钟重新跑起来，帧循环断开，\n  只能靠点击屏幕触发重新布局才唤醒。\n- DanmakuView 解除暂停时从暂停位置重新启动时钟；宿主 refreshPauseState 在首帧到达、暂停恢复、\n  缓冲结束、关闭面板时按真实播放位置再对齐一次弹幕时钟。\n- 500ms tick 在播放器未就绪时不再丢掉定时器续订；暂停/缓冲/面板期间不再强行把弹幕时钟拉起来。\n- HGTV 轨道调度、防重叠、聚合、中央突出、特效、图集绘制逻辑均未改动。\n\n二、出品方：详情稳定 + 点出品方能查到完整作品\n- 详情主创/出品方列表 celebrity_list 偶发超时自动重试一次；空结果只短缓存（30 秒），\n  cast 为空的详情只短缓存（60 秒），不再把一次失败钉满整个缓存周期；Java 端空 cast 详情只缓存 5 秒。\n- 出品方作品改走「名称归一化（去括号、去有限公司/文化传媒/影视文化等后缀）→ App 搜索每页 50 条 +\n  官网搜索补量 → 并发拉详情/主创按出品方字段归一化核对」；匹配不到时回退未过滤候选，避免整页空白。\n- 分页 has_more 兼容布尔/数字；主创（演员）查询路径保持原样。\n\n三、质量\n- Rust Core 重新交叉编译（arm64-v8a / armeabi-v7a），Java 宿主层全量编译 0 错误。\n- APK：package ink.pengfei.lvguo，versionCode 3117 / versionName 1007，同签名（SHA-256 89cc7b1d…934f21），\n  可直接覆盖 1006，数据不丢。",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3117/lvguo-core-1007-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3117/lvguo-core-1007-guojushe-source.zip",
+  "sha256": "1f1a0203336deadd9af201a2d6e00f59c102d684a03d39e6ba20161fb19876cf",
+  "size": 9110074,
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3117"
 }
