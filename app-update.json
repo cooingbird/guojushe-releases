@@ -1,10 +1,10 @@
 {
-  "versionCode": 3123,
-  "versionName": "1013",
-  "changelog": "# 1013 更新说明\n\n- 修复刷剧信息流页面点击底部导航栏（首页 / 刷剧 / 我的）无反应、反而被当成点画面暂停的问题。\n  - 原因：播放器手势层在信息流模式下接管了整屏按下事件，只排除了标题、全屏按钮、中央播放键和进度条，没排除悬浮在其上的底部导航栏。\n  - 现在命中底部导航栏区域时不接播放器手势，触摸交还给导航按钮，点击首页 / 刷剧 / 我的正常切换，不会再误触发暂停。\n- 其余信息流与播放页手势不变。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3123/lvguo-core-1013-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3123/lvguo-core-1013-guojushe-source.zip",
-  "sha256": "9ede1010b375325e0aecc9440f47e0660a601c52a4c4cc5fa48f2a587751065c",
+  "versionCode": 3124,
+  "versionName": "1014",
+  "changelog": "# 1014 更新说明\n\n本次将与弹幕相关的显示、设置、快捷操作全部按 HGTV 开源实现重做：\n\n- 弹幕渲染层改为照搬 HGTV `DanmakuSurfaceView`：\n  - 使用 `SurfaceView` 独立图层 + 独立渲染线程（`hgtv-danmaku-render`）+ 该线程上的 `Choreographer` 帧回调，逐帧 `lockCanvas` 交给渲染器绘制，不阻塞主线程。\n  - 不再用 `GONE/INVISIBLE` 隐藏弹幕层（避免重建 Surface 露黑底），改为保持 View 存活、提交透明帧并停帧。\n  - 旧 `DanmakuView`（TextureView 版本）已删除。\n- 弹幕渲染内核补齐 HGTV 细节：\n  - 底部避让恢复 HGTV 原值 120dp（避开底部操作区）。\n  - 新增顶部文字锚点 `topTextAnchorPx`（HGTV `DanmakuLayout` 逻辑）。\n  - 清屏改为 HGTV 的三缓冲最大弹幕带局部清屏，不再每帧整屏 CLEAR。\n- 手机端弹幕层挂载参数对齐 HGTV：字号跟整屏长边、最小字号 4dp、顶部呼吸位 16dp；手机字号改用独立刻度 `PhoneDanmakuSize`（50%~150%，步进 5%，默认 100% = HGTV 0.6 倍基准）。\n- 手机设置页「弹幕」分组逐项照搬 HGTV：显示方式（0~6 行）、弹幕速度（慢速/标准/快速）、相同弹幕聚合（开关）、开启弹幕特效（开关）、聚合条数（2~10 条滑杆）、弹幕大小（50%~150% 滑杆）、弹幕透明度（20%~100% 滑杆）；删除自定义预览条。\n- 播放页弹幕设置面板照搬 HGTV 四项：弹幕显示（0~6 行滑杆）、弹幕速度（三档）、弹幕大小（50%~150%）、弹幕透明度（20%~100%）。\n- 播放页弹幕快捷按钮照搬 HGTV `cycleDanmaku`：点按按 0 行→1 行→…→6 行→0 行循环并提示当前档位，长按仍打开弹幕设置。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3124/lvguo-core-1014-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3124/lvguo-core-1014-guojushe-source.zip",
+  "sha256": "487f1c406a7636519d3dc6d37ce2343b58fe0c81a04c334e814d69e403301f87",
   "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3123"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3124"
 }
