@@ -1,10 +1,10 @@
 {
-  "versionCode": 3121,
-  "versionName": "1011",
-  "changelog": "# 1011 更新说明\n\n- 弹幕字号完全照搬 HGTV 源码（手机端）：\n  - 渲染缩放改为与 HGTV `PhoneDanmakuSize.renderScale` 一致：设置页 100% 对应 0.6 倍字号基准（`DanmakuStyle.SCALE_MIN`），默认字号与 HGTV 原版完全相同（之前按 1.0 倍渲染，整体大了约 1.67 倍）。\n  - 最小字号恢复为 HGTV 源码默认的 10dp（去掉上一版临时加的 4dp 下限）。\n  - 字号基准仍按屏幕长边计算（`scroll` 横竖屏字号一致），公式与 HGTV `DanmakuRenderer.baseSizeFor` 完全一致：`长边 × 3.4%`，夹在 `18dp ~ 34dp` 之间。\n  - 设置页预览字号基准同步为 18dp（100% 时与播放页实际字号一致）。\n- 电视端字号逻辑保持不变。\n- 同时包含 1010 的全部播放器手势改造：双击暂停/播放、左右长按临时 2 倍速、中间长按播放设置、横滑拖进度（松手提交）、纵滑换集，以及 HGTV 风格手势提示（顶部胶囊提示、中央亮度/音量百分比 + 侧边竖条）。\n",
-  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3121/lvguo-core-1011-guojushe.apk",
-  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3121/lvguo-core-1011-guojushe-source.zip",
-  "sha256": "d146d70b7dbbcc6d3b32d0f163fe6165274fc9a51ed1e87e0221c784a4d672e0",
+  "versionCode": 3122,
+  "versionName": "1012",
+  "changelog": "# 1012 更新说明\n\n- 修复横屏下上滑 / 下滑无法切换下一集 / 上一集的问题。\n  - 原因：手势状态机移植时给纵滑加了“仅竖屏”限制，横屏把纵滑直接忽略了（HGTV 横屏由 VerticalLandscapePager 负责上下翻集；本应用是单页播放器，横屏也要走同一套纵滑换集）。\n  - 现在横屏同样支持：上滑下一集、下滑上一集，过半页或达到系统最小 fling 速度才触发；顶部 16dp 系统手势区、底部 24dp 导航区和从顶部 64dp 内向下拉仍不接管。\n  - 横屏纵滑同样有画面跟手位移与松手回弹。\n- 其余手势（单击/双击、左右长按 2 倍速、中间长按设置、横滑拖进度）与竖屏行为不变。\n",
+  "apkUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3122/lvguo-core-1012-guojushe.apk",
+  "sourceUrl": "https://github.com/cooingbird/guojushe-releases/releases/download/app-v3122/lvguo-core-1012-guojushe-source.zip",
+  "sha256": "ec551ba5a7d4ee491696086f05da7928605a1659f5b5e4e5b99ec0721693e877",
   "size": 9110074,
-  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3121"
+  "releaseUrl": "https://github.com/cooingbird/guojushe-releases/releases/tag/app-v3122"
 }
